@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch ALL the pokemon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <main>
+        <h1 class="text-xl text-bold">Async Practice!!!</h1>
+        
+        <div id="pokemonimage" class="hidden flex flex-col items-center gap-4 max-w-xl mx-auto">
+            <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/132.png"
+                alt="Pokemon"
+                class="rounded-xl shadow-md border border-blue-200 max-w-full"
+            >
+            
+        </div>
+        <h2 class="hidden flex justify-center pb-4" id="pokemon-name"></h2>
+        
+        <p class="hidden flex justify-center pb-4" id="pokemon-weight">Weight Place Holder</p>
+
+        <p class="hidden flex justify-center pb-4" id="pokemon-types">Types Place Holder</p>
+        
+        <div id="errormessage" class="hidden max-w-xl mx-auto mb-4 px-4 py-3 rounded-lg border border-red-300 bg-red-50 text-red-700 font-medium" role="alert">
+            <p>Test error</p>
+        </div>
+
+        <div class="flex justify-center">
+            <input
+                id="submitbtn"
+                type="submit"
+                value="Who's That Pokemon?"
+                class="bg-blue-600 mb-4 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold px-4 py-2 rounded-lg cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+            >
+        </div>
+
+        <a
+                href="index.html"
+                id="resetbtn"
+                class="hidden flex justify-center bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold px-4 py-2 rounded-lg cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+            >Back to Start
+        </a>
+        
+    </main>
+    
+    <script defer>
+        const btn = document.querySelector('#submitbtn')
+        
+        const imageDiv = document.querySelector('#pokemonimage')
+        
+        const pokeName = document.querySelector('#pokemon-name')
+        const pokeWeight = document.getElementById('pokemon-weight')
+        const resetBtn = document.getElementById('resetbtn')
+        const pokeTypes = document.getElementById('pokemon-types')
+
+        btn.addEventListener('click', (e) =>{
+            e.preventDefault()
+
+            fetch('https://pokeapi.co/api/v2/pokemon/ditto')
+                .then(response => {
+                    return response.json()
+                })
+                .then(data => {
+                    console.log(data)
+                    
+                    pokeName.classList.add("text-2xl", "text-black")
+                    pokeName.textContent = data.name
+                    pokeName.classList.remove('hidden')
+                    
+                    pokeWeight.classList.add("text-md", "text-bold", "text-black")
+                    pokeWeight.classList.remove("hidden")
+                    pokeWeight.textContent = `Weight: ${data.weight}`
+
+                    pokeTypes.classList.add("text-md", "text-bold")
+                    pokeTypes.classList.remove("hidden")
+                    pokeTypes.textContent = `Types: ${data.types[0].type.name}`
+                    
+                    
+                    imageDiv.classList.remove('hidden')
+
+                    resetBtn.classList.remove('hidden')
+
+
+                })
+            
+        })
+    </script>
+</body>
+</html>
